@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FlowTranslate Fixture — Tech Doc</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; line-height: 1.6; }
+      pre, code { background: #f4f4f5; font-family: ui-monospace, monospace; }
+      pre { padding: 12px; overflow: auto; }
+      code { padding: 1px 4px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Getting Started with FlowTranslate</h1>
+      <p class="lead">
+        This page mixes technical prose, <code>inline code</code>, and readable links for extraction tests.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Installation</h2>
+        <p>
+          Install the extension from the local package, then open Chrome and load the unpacked build from
+          <code>.output/chrome-mv3</code>. Visit the
+          <a href="https://example.com/docs">official documentation</a> for release notes.
+        </p>
+        <h3><a id="linked-headline" href="/migration-guide">Read the complete migration guide</a></h3>
+        <p>Canonical host: <a id="literal-url" href="https://example.com">example.com</a></p>
+        <pre><code>pnpm install
+pnpm build
+# Load .output/chrome-mv3 in chrome://extensions
+</code></pre>
+      </section>
+
+      <section>
+        <h2>API Overview</h2>
+        <p>
+          Call <code>translate(batch, signal)</code> with structured segment ids. Never inject supplier HTML;
+          write results only through <code>textContent</code>.
+        </p>
+        <ul>
+          <li>Batch size defaults to 20 segments.</li>
+          <li>Retries apply only to network and 5xx errors.</li>
+          <li>Auth failures (401/403) stop immediately.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Configuration Table</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Default</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Concurrency</td>
+              <td>3</td>
+              <td>Parallel translation batches</td>
+            </tr>
+            <tr>
+              <td>Timeout</td>
+              <td>30s</td>
+              <td>Per request abort threshold</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Keyboard Shortcuts</h2>
+        <p>
+          Press <kbd>Alt</kbd>+<kbd>T</kbd> to translate the current page. Hold
+          <kbd>Alt</kbd> to temporarily reveal the original paragraph under the cursor.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© Example Docs — do not translate copyright boilerplate if excluded by rules.</p>
+    </footer>
+  </body>
+</html>

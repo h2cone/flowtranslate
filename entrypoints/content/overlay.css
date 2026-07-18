@@ -1,0 +1,22 @@
+/* FlowTranslate content markers — minimal; no permanent overlay UI. */
+
+[data-flowtranslate] {
+  /* Marker attribute only */
+}
+
+/* Pending / translated / failed states (host may style if desired) */
+[data-ft-state='pending'] {
+  /* no visual noise by default */
+}
+
+[data-ft-state='failed'] {
+  outline: 1px dashed rgba(220, 38, 38, 0.35);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

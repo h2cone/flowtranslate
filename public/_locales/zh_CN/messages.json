@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "FlowTranslate",
+    "description": "扩展名称"
+  },
+  "extDescription": {
+    "message": "一键将当前英文网页翻译为简体中文。默认免费，无需账号。",
+    "description": "扩展描述"
+  }
+}

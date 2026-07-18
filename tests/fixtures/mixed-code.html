@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FlowTranslate Fixture — Mixed Code</title>
+  </head>
+  <body>
+    <h1>Protecting Placeholders</h1>
+    <p>
+      Configure the <code>TranslationProvider</code> interface, then pass a
+      <a href="https://api.example.com/v1">HTTPS endpoint</a> only from the background worker.
+    </p>
+    <p>
+      Numbers like 42 and identifiers such as <var>requestId</var> should remain stable across
+      translation. Keyboard help: press <kbd>Esc</kbd> to dismiss overlays.
+    </p>
+    <pre><code>export async function translate(batch, signal) {
+  // code blocks must never be rewritten
+  return { requestId: batch.requestId, results: [], errors: [] };
+}</code></pre>
+    <ul>
+      <li>Keep <code>textContent</code> writes only.</li>
+      <li>Do not translate <code>script</code> or form fields.</li>
+    </ul>
+    <form>
+      <label>
+        API Key
+        <input type="password" name="key" value="should-not-translate" />
+      </label>
+      <textarea name="notes">User notes stay untranslated.</textarea>
+      <button type="submit">Save</button>
+    </form>
+  </body>
+</html>

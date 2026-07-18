@@ -1,0 +1,78 @@
+@import '@/ui/panel.css';
+
+body {
+  background: var(--ft-bg);
+}
+
+.ft-options {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ft-options-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.ft-options-header .ft-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ft-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ft-options-header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ft-onboard {
+  background: var(--ft-accent-bg);
+  border: 1px solid var(--ft-accent-soft);
+  border-radius: var(--ft-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-onboard ol {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ft-ink-soft);
+  font-size: 13px;
+}
+
+.ft-glossary-row,
+.ft-rule-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 520px) {
+  .ft-glossary-row,
+  .ft-rule-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft-glossary-row button,
+  .ft-rule-row button {
+    grid-column: span 2;
+  }
+}

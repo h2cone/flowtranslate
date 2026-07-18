@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "FlowTranslate",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "One-click translate English pages into Simplified Chinese. Free by default, no account required.",
+    "description": "Extension description"
+  }
+}

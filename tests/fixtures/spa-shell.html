@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FlowTranslate Fixture — SPA Shell</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; }
+      nav { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #e5e7eb; }
+      nav button { cursor: pointer; }
+      main { padding: 16px; max-width: 720px; }
+      #feed { display: flex; flex-direction: column; gap: 12px; }
+      .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+      #sentinel { height: 1px; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <button type="button" data-route="home">Home</button>
+      <button type="button" data-route="docs">Docs</button>
+      <button type="button" data-route="about">About</button>
+    </nav>
+    <main>
+      <h1 id="title">Home Feed</h1>
+      <p id="intro">
+        This SPA-like page swaps route content without a full reload and can append infinite-scroll cards.
+      </p>
+      <div id="feed">
+        <article class="card">
+          <h2>First card</h2>
+          <p>Visible content that should be extracted on the initial scan.</p>
+        </article>
+        <article class="card">
+          <h2>Second card</h2>
+          <p>Another paragraph ready for viewport-priority translation tests.</p>
+        </article>
+      </div>
+      <div id="sentinel" aria-hidden="true"></div>
+      <button type="button" id="load-more">Load more</button>
+    </main>
+
+    <script>
+      const routes = {
+        home: {
+          title: 'Home Feed',
+          intro:
+            'This SPA-like page swaps route content without a full reload and can append infinite-scroll cards.',
+        },
+        docs: {
+          title: 'Docs Route',
+          intro:
+            'Documentation route content appears after a client-side navigation. Old jobs should be cancelled.',
+        },
+        about: {
+          title: 'About Route',
+          intro: 'About page explains that URL changes must not mix segment results across pages.',
+        },
+      };
+
+      let cardCount = 2;
+      document.querySelectorAll('[data-route]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-route');
+          const route = routes[key];
+          if (!route) return;
+          history.pushState({ route: key }, '', '#' + key);
+          document.getElementById('title').textContent = route.title;
+          document.getElementById('intro').textContent = route.intro;
+          document.getElementById('feed').innerHTML = '';
+          cardCount = 0;
+          appendCards(2);
+        });
+      });
+
+      function appendCards(n) {
+        const feed = document.getElementById('feed');
+        for (let i = 0; i < n; i++) {
+          cardCount += 1;
+          const article = document.createElement('article');
+          article.className = 'card';
+          article.innerHTML =
+            '<h2>Card ' +
+            cardCount +
+            '</h2><p>Dynamically inserted paragraph number ' +
+            cardCount +
+            ' for mutation observer coverage.</p>';
+          feed.appendChild(article);
+        }
+      }
+
+      document.getElementById('load-more').addEventListener('click', () => appendCards(3));
+    </script>
+  </body>
+</html>
